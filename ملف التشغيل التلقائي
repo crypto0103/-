@@ -1,0 +1,26 @@
+name: .github/workflows/track.yml
+
+on:
+  schedule:
+    - cron: "0 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node tracker.js
+      - name: Save results
+        run: |
+          git config user.name "holiday-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add holidays.json
+          git diff --cached --quiet || git commit -m "update holidays"
+          git push
