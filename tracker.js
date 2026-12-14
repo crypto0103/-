@@ -65,3 +65,30 @@ function parse(it) {
 }
 
 (async () => {
+  const today = new Date().toISOString().slice(0, 10);
+  const seen = {}, out = [];
+  const add = h => {
+    const key = h.date + JSON.stringify(h.scope) + h.title;
+    if (!seen[key]) { seen[key] = 1; out.push(h); }
+  };
+  for (const q of QUERIES) {
+    try {
+      const items = await search(q);
+      console.log("بحث:", q, "| عدد العناوين:", items.length);
+      for (const it of items) {
+        const h = parse(it);
+        if (h && h.date >= today) add(h);
+      }
+    } catch (e) { console.log("فشل البحث:", q, e.message); }
+  }
+  const y = new Date().getUTCFullYear();
+  for (const yr of [y, y + 1]) {
+    for (const f of FIXED) {
+      const date = yr + "-" + f[0];
+      if (date >= today) add({ title: f[1], date, scope: "all", reason: "عطلة رسمية ثابتة", source: "", outlet: "", verified: false });
+    }
+  }
+  out.sort((a, b) => a.date < b.date ? -1 : 1);
+  fs.writeFileSync("holidays.json", JSON.stringify(out, null, 2));
+  console.log("عدد العطل القادمة:", out.length);
+})();
