@@ -74,7 +74,7 @@ function isMine(h) {
 async function notify(title, message, idx) {
   const topic = process.env.NTFY_TOPIC;
   if (!topic) { console.log("لا يوجد NTFY_TOPIC، تم تخطي الاشعار"); return; }
-  const body = { topic, title, message, click: SITE + (idx >= 0 ? "#h-" + idx : ""), tags: ["calendar"], priority: 4 };
+    const body = { topic, title, message, click: SITE + "#h-" + (idx >= 0 ? idx : 0), tags: ["calendar"], priority: 4 };
   try {
     const r = await fetch("https://ntfy.sh/", {
       method: "POST",
