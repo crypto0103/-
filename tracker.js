@@ -51,4 +51,6 @@ function parse(it) {
   if (!explicit && Date.now() - it.pub > 7 * 864e5) return null;
 
   const found = GOV.filter(g => t.includes(g));
-  const scope = found.length ? found : (ALL_RE.test(t) ? "
+    let scope = "unknown";
+  if (found.length) scope = found;
+  else if (ALL_RE.test(t)) scope = "all";
