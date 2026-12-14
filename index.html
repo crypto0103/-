@@ -14,49 +14,95 @@ main{max-width:560px;margin:0 auto;padding:16px}
 .s{font-size:.85rem;opacity:.85;margin-top:6px}
 a{color:#0b7bbf}
 button{font:inherit;background:#0b5c8a;color:#fff;border:0;border-radius:10px;padding:10px;width:100%}
-video{display:block;width:100%;max-height:380px;background:#000;border-radius:10px;margin-top:10px}
+.more{margin-top:8px;background:transparent;color:#0b7bbf;border:1px solid #0b7bbf;width:auto;padding:4px 14px}
+#ov{display:none;position:fixed;inset:0;z-index:9;background:rgba(10,10,8,.96);color:#f1eee6;overflow:auto;padding:16px;padding-top:calc(16px + env(safe-area-inset-top,0px))}
+#ov .in{max-width:520px;margin:0 auto;text-align:center}
+#ov video{width:100%;max-height:50vh;border-radius:12px;background:#000;margin:10px 0}
+#ov a{color:#6bb8e6;word-break:break-all}
+#ov .x{background:#444;margin-top:16px}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:10}
 </style>
 </head>
 <body>
 <main>
 <h2>🗓️ العطل القادمة · نينوى</h2>
-<div id="ban" class="c" style="display:none"></div>
+<div id="ban" class="c" style="display:none;cursor:pointer"></div>
 <button id="nb">تفعيل الإشعارات</button>
 <div id="list">جاري التحميل...</div>
 </main>
+<div id="ov"><div class="in"><h2 id="o1"></h2><div id="o2"></div><video id="vd" playsinline muted loop controls></video><p id="o3"></p><div id="o4"></div><button class="x" id="cl">إغلاق</button></div></div>
+<canvas id="cf"></canvas>
 <script>
 var MY="نينوى";
 var VIDEO="VID_20261202_235321_723.mp4";
+var up=[],first=-1;
 function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML}
 function days(d){return Math.round((new Date(d+"T00:00:00")-new Date().setHours(0,0,0,0))/864e5)}
 function when(n){return n===0?"اليوم":n===1?"غداً":"بعد "+n+" أيام"}
+function info(h){
+ var all=h.scope==="all",unk=h.scope==="unknown",arr=Array.isArray(h.scope)?h.scope:[];
+ var mine=all||arr.indexOf(MY)>-1,sp=/الإيزيدي|الايزيدي|المسيحي/.test(h.title),l,c;
+ if(unk){l="المحافظة غير محددة";c="un"}else if(mine&&sp){l="لفئة معينة في نينوى";c="no"}
+ else if(mine){l="لمحافظتك";c="ok"}else{l="ليست لمحافظتك";c="no"}
+ return {mine:mine,unk:unk,sp:sp,l:l,c:c,arr:arr};
+}
+function confetti(){
+ var c=document.getElementById("cf"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
+ var p=[],cols=["#e74c3c","#f1c40f","#2ecc71","#3498db","#9b59b6"];
+ for(var i=0;i<70;i++)p.push({x:Math.random()*c.width,y:-Math.random()*c.height*.5,r:3+Math.random()*4,vy:1+Math.random()*2.5,vx:-1+Math.random()*2,c:cols[i%5]});
+ var t=0;(function f(){x.clearRect(0,0,c.width,c.height);
+  p.forEach(function(q){q.x+=q.vx;q.y+=q.vy;x.fillStyle=q.c;x.fillRect(q.x,q.y,q.r,q.r*1.6)});
+  if(++t<220)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height)})();
+}
+function show(i){
+ var h=up[i];if(!h)return;var f=info(h),n=days(h.date);
+ document.getElementById("o1").textContent="🎉 "+h.title;
+ document.getElementById("o2").innerHTML='<span class="t">'+f.l+'</span> '+esc(h.date)+' · '+when(n)+((!f.mine&&!f.unk)?'<br>تخص: '+esc(f.arr.join("، ")):'');
+ document.getElementById("o3").innerHTML="<b>السبب:</b> "+esc(h.reason);
+ document.getElementById("o4").innerHTML="<b>المصدر:</b> "+(h.source?'<a href="'+esc(h.source)+'" target="_blank">'+esc(h.outlet||"فتح الخبر")+' ↗</a>':"لم يُنشر رابط بعد");
+ var v=document.getElementById("vd");v.src=VIDEO;
+ document.getElementById("ov").style.display="block";
+ try{v.play()}catch(e){}
+ confetti();
+}
+document.getElementById("cl").onclick=function(){var v=document.getElementById("vd");v.pause();document.getElementById("ov").style.display="none"};
+function fromHash(){var m=location.hash.match(/^#h-(\d+)/);if(m&&up.length)show(+m[1])}
+if("serviceWorker" in navigator){
+ navigator.serviceWorker.register("sw.js").catch(function(){});
+ navigator.serviceWorker.addEventListener("message",function(e){if(e.data&&e.data.open!=null)show(e.data.open)});
+}
+window.addEventListener("hashchange",fromHash);
+function notify(i){
+ var h=up[i];if(!h||!("Notification" in window)||Notification.permission!=="granted")return;
+ var key="n:"+h.date+h.title;
+ try{if(localStorage.getItem(key))return;localStorage.setItem(key,"1")}catch(e){}
+ var opt={body:h.reason,data:{k:i},tag:"holiday",lang:"ar",dir:"rtl"};
+ if(navigator.serviceWorker)navigator.serviceWorker.ready.then(function(r){r.showNotification("🔔 عطلة: "+h.title,opt)});
+}
 fetch("holidays.json?t="+Date.now()).then(function(r){
  if(!r.ok)throw new Error("HTTP "+r.status);return r.json()
 }).then(function(a){
- var out="",first=null;
- a.forEach(function(h){
-  var n=days(h.date);if(n<0)return;
-  var all=h.scope==="all",unk=h.scope==="unknown",arr=Array.isArray(h.scope)?h.scope:[];
-  var mine=all||arr.indexOf(MY)>-1;
-  var sp=/الإيزيدي|الايزيدي|المسيحي/.test(h.title);
-  if(mine&&!sp&&h.verified!==false&&!first&&n<=7)first=h;
-  var lbl,cls;
-  if(unk){lbl="المحافظة غير محددة";cls="un"}
-  else if(mine&&sp){lbl="لفئة معينة في نينوى";cls="no"}
-  else if(mine){lbl="لمحافظتك";cls="ok"}
-  else{lbl="ليست لمحافظتك";cls="no"}
-  out+='<div class="c"><b>'+esc(h.title)+'</b><br><span class="t '+cls+'">'+lbl+'</span> '+esc(h.date)+' · '+when(n)
-   +((!mine&&!unk)?'<br>تخص: '+esc(arr.join("، ")):'')
+ up=a.filter(function(h){return days(h.date)>=0});
+ var out="";
+ up.forEach(function(h,i){
+  var f=info(h),n=days(h.date);
+  if(first<0&&f.mine&&!f.sp&&h.verified!==false&&n<=7)first=i;
+  out+='<div class="c"><b>'+esc(h.title)+'</b><br><span class="t '+f.c+'">'+f.l+'</span> '+esc(h.date)+' · '+when(n)
+   +((!f.mine&&!f.unk)?'<br>تخص: '+esc(f.arr.join("، ")):'')
    +'<br>السبب: '+esc(h.reason)
    +(h.verified===false?'<br>⚠️ عطلة ثابتة، بانتظار قرار رسمي':'')
-   +'<video controls playsinline preload="metadata" src="'+VIDEO+'"></video>'
-   +'<div class="s">المصدر: '+(h.source?'<a href="'+esc(h.source)+'" target="_blank">'+esc(h.outlet||"فتح الخبر")+' ↗</a>':'لم يُنشر رابط بعد')+'</div></div>';
+   +'<div class="s">المصدر: '+(h.source?'<a href="'+esc(h.source)+'" target="_blank">'+esc(h.outlet||"فتح الخبر")+' ↗</a>':'لم يُنشر رابط بعد')+'</div>'
+   +'<button class="more" onclick="show('+i+')">عرض 🎉</button></div>';
  });
  document.getElementById("list").innerHTML=out||"لا توجد عطل قادمة.";
- if(first){var m=first.title+" — "+when(days(first.date));var b=document.getElementById("ban");b.style.display="block";b.innerHTML="🔔 <b>"+esc(m)+"</b>";
-  try{if(Notification.permission==="granted")new Notification("عطلة قادمة",{body:m})}catch(e){}}
+ if(first>=0){var h=up[first],b=document.getElementById("ban");b.style.display="block";
+  b.innerHTML="🔔 <b>"+esc(h.title)+" — "+when(days(h.date))+"</b>";b.onclick=function(){show(first)};notify(first)}
+ fromHash();
 }).catch(function(e){document.getElementById("list").textContent="تعذر تحميل البيانات: "+e.message});
-document.getElementById("nb").onclick=function(){try{Notification.requestPermission().then(function(p){document.getElementById("nb").textContent=p==="granted"?"الإشعارات مفعّلة ✓":"غير مسموحة"})}catch(e){}};
+document.getElementById("nb").onclick=function(){
+ if(!("Notification" in window)){this.textContent="المتصفح لا يدعم الإشعارات";return}
+ var b=this;Notification.requestPermission().then(function(p){b.textContent=p==="granted"?"الإشعارات مفعّلة ✓":"غير مسموحة";if(p==="granted"&&first>=0)notify(first)});
+};
 </script>
 </body>
 </html>
