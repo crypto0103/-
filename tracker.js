@@ -54,3 +54,77 @@ function parse(it) {
     let scope = "unknown";
   if (found.length) scope = found;
   else if (ALL_RE.test(t)) scope = "all";
+  const reason = (t.match(/(بمناسبة|بذكرى)[^\-–|]*/) || [t])[0].trim();
+
+  return {
+    title: t,
+    date: date.toISOString().slice(0, 10),
+    scope,
+    reason,
+    source: it.link,
+    outlet,
+    verified: true
+  };
+}
+
+function isMine(h) {
+  return h.scope === "all" || (Array.isArray(h.scope) && h.scope.includes("نينوى"));
+}
+
+async function notify(title, message, idx) {
+  const topic = process.env.NTFY_TOPIC;
+  if (!topic) { console.log("لا يوجد NTFY_TOPIC، تم تخطي الاشعار"); return; }
+  const body = { topic, title, message, click: SITE + (idx >= 0 ? "#h-" + idx : ""), tags: ["calendar"], priority: 4 };
+  try {
+    const r = await fetch("https://ntfy.sh/", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    });
+    console.log("ntfy status:", r.status);
+  } catch (e) { console.log("فشل الاشعار:", e.message); }
+}
+
+(async () => {
+  const today = new Date().toISOString().slice(0, 10);
+  let old = [];
+  try { old = JSON.parse(fs.readFileSync("holidays.json", "utf8")); } catch (e) {}
+  const oldKeys = new Set(old.map(h => h.date + "|" + h.title));
+
+  const seen = {}, out = [];
+  const add = h => {
+    const key = h.date + JSON.stringify(h.scope) + h.title;
+    if (!seen[key]) { seen[key] = 1; out.push(h); }
+  };
+  for (const q of QUERIES) {
+    try {
+      const items = await search(q);
+      console.log("بحث:", q, "| عدد العناوين:", items.length);
+      for (const it of items) {
+        const h = parse(it);
+        if (h && h.date >= today) add(h);
+      }
+    } catch (e) { console.log("فشل البحث:", q, e.message); }
+  }
+  const y = new Date().getUTCFullYear();
+  for (const yr of [y, y + 1]) {
+    for (const f of FIXED) {
+      const date = yr + "-" + f[0];
+      if (date >= today) add({ title: f[1], date, scope: "all", reason: "عطلة رسمية ثابتة", source: "", outlet: "", verified: false });
+    }
+  }
+  out.sort((a, b) => a.date < b.date ? -1 : 1);
+  fs.writeFileSync("holidays.json", JSON.stringify(out, null, 2));
+  console.log("عدد العطل القادمة:", out.length);
+
+  if (process.env.TEST === "true") {
+    await notify("🔔 اشعار تجريبي", "اذا وصلك هذا الاشعار فالربط شغال", -1);
+  }
+  for (let i = 0; i < out.length; i++) {
+    const h = out[i];
+    if (oldKeys.has(h.date + "|" + h.title)) continue;
+    if (!h.verified || !isMine(h)) continue;
+    const sp = /الإيزيدي|الايزيدي|المسيحي/.test(h.title) ? "لفئة معينة: " : "";
+    await notify("🔔 عطلة: " + sp + h.title, (h.reason || "") + "\nالتاريخ: " + h.date, i);
+  }
+})();
