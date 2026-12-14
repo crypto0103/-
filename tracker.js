@@ -1,5 +1,6 @@
 const fs = require("fs");
 
+const SITE = "https://crypto0103.github.io/-/";
 const GOV = ["نينوى","بغداد","البصرة","الأنبار","أربيل","دهوك","السليمانية","كركوك","صلاح الدين","ديالى","واسط","ميسان","ذي قار","المثنى","القادسية","بابل","كربلاء","النجف"];
 const MON = {"كانون الثاني":1,"شباط":2,"آذار":3,"نيسان":4,"أيار":5,"حزيران":6,"تموز":7,"آب":8,"أيلول":9,"تشرين الأول":10,"تشرين الثاني":11,"كانون الأول":12};
 const DAYS = {"الأحد":0,"الاثنين":1,"الإثنين":1,"الثلاثاء":2,"الأربعاء":3,"الخميس":4,"الجمعة":5,"السبت":6};
@@ -50,45 +51,4 @@ function parse(it) {
   if (!explicit && Date.now() - it.pub > 7 * 864e5) return null;
 
   const found = GOV.filter(g => t.includes(g));
-  const scope = found.length ? found : (ALL_RE.test(t) ? "all" : "unknown");
-  const reason = (t.match(/(بمناسبة|بذكرى)[^\-–|]*/) || [t])[0].trim();
-
-  return {
-    title: t,
-    date: date.toISOString().slice(0, 10),
-    scope,
-    reason,
-    source: it.link,
-    outlet,
-    verified: true
-  };
-}
-
-(async () => {
-  const today = new Date().toISOString().slice(0, 10);
-  const seen = {}, out = [];
-  const add = h => {
-    const key = h.date + JSON.stringify(h.scope) + h.title;
-    if (!seen[key]) { seen[key] = 1; out.push(h); }
-  };
-  for (const q of QUERIES) {
-    try {
-      const items = await search(q);
-      console.log("بحث:", q, "| عدد العناوين:", items.length);
-      for (const it of items) {
-        const h = parse(it);
-        if (h && h.date >= today) add(h);
-      }
-    } catch (e) { console.log("فشل البحث:", q, e.message); }
-  }
-  const y = new Date().getUTCFullYear();
-  for (const yr of [y, y + 1]) {
-    for (const f of FIXED) {
-      const date = yr + "-" + f[0];
-      if (date >= today) add({ title: f[1], date, scope: "all", reason: "عطلة رسمية ثابتة", source: "", outlet: "", verified: false });
-    }
-  }
-  out.sort((a, b) => a.date < b.date ? -1 : 1);
-  fs.writeFileSync("holidays.json", JSON.stringify(out, null, 2));
-  console.log("عدد العطل القادمة:", out.length);
-})();
+  const scope = found.length ? found : (ALL_RE.test(t) ? "
