@@ -45,7 +45,7 @@ function info(h){
  var all=h.scope==="all",unk=h.scope==="unknown",arr=Array.isArray(h.scope)?h.scope:[];
  var mine=all||arr.indexOf(MY)>-1,sp=/الإيزيدي|الايزيدي|المسيحي/.test(h.title),l,c;
  if(unk){l="المحافظة غير محددة";c="un"}else if(mine&&sp){l="لفئة معينة في نينوى";c="no"}
- else if(mine){l="لمحافظتك";c="ok"}else{l="ليست لمحافظتك";c="no"}
+ else if(mine){l="لمحافظتك";c="ok"}else{l="ليست لمحافظتك · "+arr.join("، ");cls="no"}
  return {mine:mine,unk:unk,sp:sp,l:l,c:c,arr:arr};
 }
 function confetti(){
