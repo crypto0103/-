@@ -44,8 +44,9 @@ function when(n){return n===0?"اليوم":n===1?"غداً":"بعد "+n+" أيا
 function info(h){
  var all=h.scope==="all",unk=h.scope==="unknown",arr=Array.isArray(h.scope)?h.scope:[];
  var mine=all||arr.indexOf(MY)>-1,sp=/الإيزيدي|الايزيدي|المسيحي/.test(h.title),l,c;
- if(unk){l="المحافظة غير محددة";c="un"}else if(mine&&sp){l="لفئة معينة في نينوى";c="no"}
- else if(mine){l="لمحافظتك";c="ok"}else{l="ليست لمحافظتك · "+arr.join("، ");cls="no"}
+  var where=all?"كل العراق":arr.join("، ");
+ if(unk){l="المحافظة غير محددة";c="un"}else if(mine&&sp){l="لفئة معينة · "+where;c="no"}
+ else if(mine){l="لمحافظتك · "+where;c="ok"}else{l="ليست لمحافظتك · "+where;c="no"}
  return {mine:mine,unk:unk,sp:sp,l:l,c:c,arr:arr};
 }
 function confetti(){
