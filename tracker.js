@@ -8,7 +8,8 @@ const QUERIES = ["تعطيل الدوام الرسمي العراق","عطلة �
 const FIXED = [["01-01","رأس السنة الميلادية"],["01-06","عيد الجيش العراقي"],["12-25","عيد الميلاد المجيد"]];
 const DATE_RE = new RegExp("(\\d{1,2})\\s*(" + Object.keys(MON).join("|") + ")");
 const ALL_RE = /مجلس الوزراء|الحكومة العراقية|عموم المحافظات|جميع المحافظات|عموم العراق/;
-
+const FOREIGN = /إيران|ايران|الإيراني|الايراني|لبنان|اللبناني|سوريا|السوري|الأردن|الأردني|مصر|المصري|السعودية|السعودي|الكويت|الكويتي|الإمارات|الاماراتي|الإماراتي|تركيا|التركي|فلسطين|الفلسطيني|اليمن|اليمني|ليبيا|تونس|الجزائر|المغرب|السودان|قطر|القطري|البحرين|البحريني|عمان|باكستان|الهند|إسرائيل/;
+const IRAQ = /العراق|عراقي/;
 function tag(block, name) {
   const m = block.match(new RegExp("<" + name + ">([\\s\\S]*?)</" + name + ">"));
   return m ? m[1].replace(/<!\[CDATA\[|\]\]>/g, "").trim() : "";
@@ -28,7 +29,8 @@ function parse(it) {
   const outlet = parts.length > 1 ? parts.pop() : "";
   const t = parts.join(" - ");
   if (!/تعطيل|عطلة/.test(t)) return null;
-
+  const inIraq = IRAQ.test(t) || GOV.some(g => t.includes(g));
+  if (!inIraq || (FOREIGN.test(t) && !IRAQ.test(t) && !GOV.some(g => t.includes(g)))) return null;
   let date = null, explicit = false;
   const d = t.match(DATE_RE);
   if (d) {
