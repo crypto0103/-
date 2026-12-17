@@ -126,7 +126,7 @@ async function notify(title, message, idx) {
   for (const yr of [y, y + 1]) {
     for (const f of FIXED) {
       const date = yr + "-" + f[0];
-      if (date >= today) add({ title: f[1], date, scope: reason: f[2], source: "", outlet: "", verified: false });
+            if (date >= today) add({ title: f[1], date, scope: "all", reason: f[2], source: "", outlet: "", verified: false });
     }
   }
   out.sort((a, b) => a.date < b.date ? -1 : 1);
