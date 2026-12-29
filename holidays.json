@@ -29,22 +29,22 @@
     "component": null
   },
   {
-    "title": "مجلس الوزراء العراقي يقرر تعطيل الدوام الرسمي يومي 3 و4 كانون الثاني",
-    "date": "2027-01-04",
-    "scope": "all",
-    "reason": "مجلس الوزراء العراقي يقرر تعطيل الدوام الرسمي يومي 3 و4 كانون الثاني",
-    "source": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFA0NnM3ZVBDMGQ3TlFJQVRhYmJXU0haM2ZTT1hTRnlZdjRodTRnZVVscGh6WlJaLXl2XzBMVzdpWkZXSkVsLTZ4YTVkZU50VjhiYmJiMw?oc=5",
-    "outlet": "PUKmedia",
-    "verified": true,
-    "component": null
-  },
-  {
     "title": "عطلة رسمية في العراق 3 و4 كانون الثاني.. الأحد والاثنين المقبلين",
     "date": "2027-01-04",
     "scope": "unknown",
     "reason": "عطلة رسمية في العراق 3 و4 كانون الثاني.. الأحد والاثنين المقبلين",
     "source": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE56SXMtY2NVbEpURDc3d3lTTWNDVElVWVAtd2RDcmRpMVVMeTBnUGZWWjEtVWtLbkxGSjNrYXQ0dDBaZw?oc=5",
     "outlet": "شبكة 964",
+    "verified": true,
+    "component": null
+  },
+  {
+    "title": "مجلس الوزراء العراقي يقرر تعطيل الدوام الرسمي يومي 3 و4 كانون الثاني",
+    "date": "2027-01-04",
+    "scope": "all",
+    "reason": "مجلس الوزراء العراقي يقرر تعطيل الدوام الرسمي يومي 3 و4 كانون الثاني",
+    "source": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFA0NnM3ZVBDMGQ3TlFJQVRhYmJXU0haM2ZTT1hTRnlZdjRodTRnZVVscGh6WlJaLXl2XzBMVzdpWkZXSkVsLTZ4YTVkZU50VjhiYmJiMw?oc=5",
+    "outlet": "PUKmedia",
     "verified": true,
     "component": null
   },
