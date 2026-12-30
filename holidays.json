@@ -20,22 +20,22 @@
     "component": null
   },
   {
-    "title": "أمانة مجلس الوزراء تعلن تعطيل الدوام الرسمي الأربعاء المقبل » وكالة الانباء العراقية (واع) | اخبار العراق",
-    "date": "2026-12-30",
-    "scope": "all",
-    "reason": "أمانة مجلس الوزراء تعلن تعطيل الدوام الرسمي الأربعاء المقبل » وكالة الانباء العراقية (واع) | اخبار العراق",
-    "source": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9va0N5QjJBQWJuVU11aWZ1bkJJOW1JTkd5Z1g2YldlTlZyam5ScV9FZlhMYThQWVRiQ0J0WmV0dllNYWcyeTRMVDlSTC0?oc=5",
-    "outlet": "وكالة الانباء العراقية (واع)",
-    "verified": true,
-    "component": null
-  },
-  {
     "title": "الأمانة العامة لمجلس الوزراء العراقي تعلن تعطيل الدوام الرسمي الأربعاء المقبل",
     "date": "2026-12-30",
     "scope": "all",
     "reason": "الأمانة العامة لمجلس الوزراء العراقي تعلن تعطيل الدوام الرسمي الأربعاء المقبل",
     "source": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBjTlBlOTM1N1dKVWdUeUd2Nk43d09IQVNmX2duckFULWpFQVlIWTZISUp4SGVrQ2VncFotTVZGZHZGZkhmNUp0MVN4M2N4UDNyVTl5NTV6OA?oc=5",
     "outlet": "زاكروس عربية",
+    "verified": true,
+    "component": null
+  },
+  {
+    "title": "أمانة مجلس الوزراء تعلن تعطيل الدوام الرسمي الأربعاء المقبل » وكالة الانباء العراقية (واع) | اخبار العراق",
+    "date": "2026-12-30",
+    "scope": "all",
+    "reason": "أمانة مجلس الوزراء تعلن تعطيل الدوام الرسمي الأربعاء المقبل » وكالة الانباء العراقية (واع) | اخبار العراق",
+    "source": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9va0N5QjJBQWJuVU11aWZ1bkJJOW1JTkd5Z1g2YldlTlZyam5ScV9FZlhMYThQWVRiQ0J0WmV0dllNYWcyeTRMVDlSTC0?oc=5",
+    "outlet": "وكالة الانباء العراقية (واع)",
     "verified": true,
     "component": null
   },
@@ -58,6 +58,20 @@
     "outlet": "عراق اوبزيرفر",
     "verified": true,
     "component": null
+  },
+  {
+    "title": "محافظ نينوى يوجه بتعطيل الدوام يومي الأربعاء والخميس لأبناء المكون المسيحي » وكالة الانباء العراقية (واع) | اخبار العراق",
+    "date": "2026-12-30",
+    "scope": [
+      "نينوى"
+    ],
+    "reason": "محافظ نينوى يوجه بتعطيل الدوام يومي الأربعاء والخميس لأبناء المكون المسيحي » وكالة الانباء العراقية (واع) | اخبار العراق",
+    "source": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9qcHNFZ2E5MThFaGtyNk5RZHFRRUNBVlNxVmh3Y1lZSGRLZXd4bE8xaWk2THFnSUJ6cjdjWTAzdkVpN3g0UnFwVUFrM3A?oc=5",
+    "outlet": "وكالة الانباء العراقية (واع)",
+    "verified": true,
+    "component": [
+      "المسيحي"
+    ]
   },
   {
     "title": "رأس السنة الميلادية",
