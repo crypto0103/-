@@ -10,6 +10,16 @@
     "component": null
   },
   {
+    "title": "الأربعاء المقبل عطلة في كل العراق بمناسبة تأسيس الجيش",
+    "date": "2026-12-30",
+    "scope": "unknown",
+    "reason": "بمناسبة تأسيس الجيش",
+    "source": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE9ucVNWM1BiU0NBUUM5RnVsUDFZSjk4OHFoQUpIOGtnRHhVMUlLbEtLVmo5TWVSYk0yOVV1THUweTlYZw?oc=5",
+    "outlet": "شبكة 964",
+    "verified": true,
+    "component": null
+  },
+  {
     "title": "أمانة مجلس الوزراء تعلن تعطيل الدوام الرسمي الأربعاء المقبل » وكالة الانباء العراقية (واع) | اخبار العراق",
     "date": "2026-12-30",
     "scope": "all",
@@ -48,20 +58,6 @@
     "outlet": "عراق اوبزيرفر",
     "verified": true,
     "component": null
-  },
-  {
-    "title": "محافظ نينوى يوجه بتعطيل الدوام يومي الأربعاء والخميس لأبناء المكون المسيحي » وكالة الانباء العراقية (واع) | اخبار العراق",
-    "date": "2026-12-30",
-    "scope": [
-      "نينوى"
-    ],
-    "reason": "محافظ نينوى يوجه بتعطيل الدوام يومي الأربعاء والخميس لأبناء المكون المسيحي » وكالة الانباء العراقية (واع) | اخبار العراق",
-    "source": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9qcHNFZ2E5MThFaGtyNk5RZHFRRUNBVlNxVmh3Y1lZSGRLZXd4bE8xaWk2THFnSUJ6cjdjWTAzdkVpN3g0UnFwVUFrM3A?oc=5",
-    "outlet": "وكالة الانباء العراقية (واع)",
-    "verified": true,
-    "component": [
-      "المسيحي"
-    ]
   },
   {
     "title": "رأس السنة الميلادية",
@@ -119,6 +115,16 @@
     "reason": "تعطيل الدوام الرسمي في العراق يوم 6 كانون الثاني 2027",
     "source": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5mMnRQWXlubTNiRDlQQi1GNy1xNGJlZWc1V1dwRFJwd3hNMC1uSDdZenlzc2U1RmZjVVF0RmVydnl3VmM4c0RuV3h3SHZ0REJ0?oc=5",
     "outlet": "وكالة فيديو الإخبارية",
+    "verified": true,
+    "component": null
+  },
+  {
+    "title": "العراق يعلن تعطيل الدوام الرسمي في 6 كانون الثاني بمناسبة عيد الجيش",
+    "date": "2027-01-06",
+    "scope": "unknown",
+    "reason": "بمناسبة عيد الجيش",
+    "source": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5kUHdydThCa2pYYlIwNDlGc2h3YXVFclM4bTFjU1pQTFFuTC02NE5vcHZEdUdKb29UZWhsWmtrQTBlai05cWVuU013ZEU4QUU?oc=5",
+    "outlet": "وكالة انباء براثا",
     "verified": true,
     "component": null
   },
