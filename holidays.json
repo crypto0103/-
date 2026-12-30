@@ -84,18 +84,6 @@
     ]
   },
   {
-    "title": "نينوى تقرر تعطيل الدوام في المدارس يوم غد الخميس بسبب الأمطار",
-    "date": "2026-12-31",
-    "scope": [
-      "نينوى"
-    ],
-    "reason": "نينوى تقرر تعطيل الدوام في المدارس يوم غد الخميس بسبب الأمطار",
-    "source": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9sTmJzd2hIYkNRMmowMVpNUmlSbThZZUZsMHFvQ21HWmtIdDc0U2NENmZhOTNaZS1uU1NUNnJlOWF2VWprOF9UVUFVSUlOY0N0MG1feTlMZWtsb1lGZmc?oc=5",
-    "outlet": "قناة الرشيد الفضائية",
-    "verified": true,
-    "component": null
-  },
-  {
     "title": "محافظة نينوى: تعطيل الدوام الرسمي في المدارس يوم غد الخميس بسبب الأمطار » وكالة الانباء العراقية (واع) | اخبار العراق",
     "date": "2026-12-31",
     "scope": [
@@ -104,6 +92,18 @@
     "reason": "محافظة نينوى: تعطيل الدوام الرسمي في المدارس يوم غد الخميس بسبب الأمطار » وكالة الانباء العراقية (واع) | اخبار العراق",
     "source": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1mcXVPSWlxelRkcTBqMVJCcm1QQ1VTQnI4aGdibHl3NWxTYVJjS0IzTUxTYXRhMWY1bVlnWDUyVWdZVnZCZ09PWG1TUjY?oc=5",
     "outlet": "وكالة الانباء العراقية (واع)",
+    "verified": true,
+    "component": null
+  },
+  {
+    "title": "نينوى تقرر تعطيل الدوام في المدارس يوم غد الخميس بسبب الأمطار",
+    "date": "2026-12-31",
+    "scope": [
+      "نينوى"
+    ],
+    "reason": "نينوى تقرر تعطيل الدوام في المدارس يوم غد الخميس بسبب الأمطار",
+    "source": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9sTmJzd2hIYkNRMmowMVpNUmlSbThZZUZsMHFvQ21HWmtIdDc0U2NENmZhOTNaZS1uU1NUNnJlOWF2VWprOF9UVUFVSUlOY0N0MG1feTlMZWtsb1lGZmc?oc=5",
+    "outlet": "قناة الرشيد الفضائية",
     "verified": true,
     "component": null
   },
